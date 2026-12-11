@@ -3,16 +3,26 @@
   --line: #3d3a4f;
   --ink: #e8413c;
   --gap: 12px;
+  /* left/right margin. Installed apps get a wider one (below) to stay out of Android's
+     back-swipe zone at the screen edges. */
+  --edge: var(--gap);
   /* sized so both rails fit a tablet in either orientation */
   --tb: clamp(50px, calc((100dvh - 90px) / 6.3), 86px);
   --sw: clamp(36px, calc((100dvh - 160px) / 8), 60px);
 }
 @media (orientation: portrait) {
   :root {
-    --tb: clamp(50px, calc((100vw - 90px) / 6.3), 86px);
-    --sw: clamp(36px, calc((100vw - 160px) / 8), 60px);
+    --tb: clamp(50px, calc((100vw - 2 * var(--edge) - 66px) / 6.3), 86px);
+    --sw: clamp(36px, calc((100vw - 2 * var(--edge) - 136px) / 8), 60px);
   }
 }
+/* Installed on the home screen (or the APK): a back swipe starts at the left or right
+   edge, and kids reaching for edge buttons kept triggering it (2026-12-11, Pixel 10 Pro).
+   Keep every button and the drawing area 40px in from those edges. */
+@media (display-mode: fullscreen), (display-mode: standalone) {
+  :root { --edge: 40px; }
+}
+.apk { --edge: 40px; }
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
@@ -42,8 +52,8 @@ svg { display: block; overflow: visible; }
 /* ---------- layout ---------- */
 #app {
   height: 100dvh; display: grid; gap: var(--gap);
-  padding: max(var(--gap), env(safe-area-inset-top)) max(var(--gap), env(safe-area-inset-right))
-           max(var(--gap), env(safe-area-inset-bottom)) max(var(--gap), env(safe-area-inset-left));
+  padding: max(var(--gap), env(safe-area-inset-top)) max(var(--edge), env(safe-area-inset-right))
+           max(var(--gap), env(safe-area-inset-bottom)) max(var(--edge), env(safe-area-inset-left));
   grid-template-columns: auto minmax(0, 1fr) auto;
   grid-template-areas: "tools stage side";
 }

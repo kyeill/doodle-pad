@@ -545,14 +545,28 @@ async function share(rec) {
 // ---------- kid-proofing ----------
 document.addEventListener('contextmenu', e => e.preventDefault());
 document.addEventListener('dblclick', e => e.preventDefault());
-// When installed to the home screen, the Android back gesture closes the gallery
-// instead of the app. Chrome only honours this after a tap, so it re-arms on each touch.
+// When installed to the home screen, an Android back swipe stays in the app (it only
+// closes the Pictures screen). This works by keeping a few spare "back" steps in the
+// app's history, so a swipe uses one up instead of leaving.
+// - Chrome ignores history steps that weren't added right after a real tap, and on a
+//   touchscreen a tap only counts when the finger LIFTS (pointerup / touchend). Arming
+//   on finger-down (pointerdown, until 2026-12-11) was silently ignored, so one back
+//   swipe could leave the app.
+// - TRAP_DEPTH spare steps means several quick swipes in a row still don't leave; the
+//   next tap tops them back up.
 const installed = isApk || matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches;
-let trapArmed = false;
-document.addEventListener('pointerdown', () => {
-  if (installed && !trapArmed) { history.pushState({ doodle: 1 }, ''); trapArmed = true; }
-}, true);
-window.addEventListener('popstate', () => { trapArmed = false; if (!gallery.hidden) closeGallery(); });
+const TRAP_DEPTH = 4;
+let trapDepth = 0;
+function armBackTrap() {
+  if (!installed) return;
+  while (trapDepth < TRAP_DEPTH) history.pushState({ doodle: ++trapDepth }, '');
+}
+document.addEventListener('pointerup', armBackTrap, true);
+document.addEventListener('touchend', armBackTrap, true);
+window.addEventListener('popstate', () => {
+  trapDepth = Math.max(0, trapDepth - 1);
+  if (!gallery.hidden) closeGallery();
+});
 
 // ---------- start ----------
 (async () => {

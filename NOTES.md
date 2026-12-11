@@ -58,6 +58,14 @@
   screen of the page's text. The older tablet's Samsung Kids doesn't do it. The test pages
   t1–t16 and check.html were deleted after the fix. diag.html and the app's start-up log
   (`doodle-diag-log` in localStorage) stay as the troubleshooting tools.
+- **Back swipe left the installed app (fixed v15, 2026-12-11, his Pixel 10 Pro).** The trap
+  pushed its history entry on `pointerdown`. On touch, Chrome only counts a tap as user
+  activation on `pointerup`/`touchend`, and it skips history entries added without
+  activation, so the trap was ignored. It now arms on pointerup + touchend and keeps 4 spare
+  entries (`TRAP_DEPTH`). Shipped as v16 (a cloud session's PR #1 had already used v15 for marker-replaces-crayon). The installed app (display-mode fullscreen/standalone, or `.apk`)
+  also gets `--edge: 40px` left/right margins, out of Android's back-swipe zone. Can't be
+  tested in the browser pane, which isn't an installed app. Recommend he also uses App
+  pinning and 3-button navigation, which no web code can replace.
 - **Local preview shows the old version** until the service worker updates. Unregister
   it and clear caches, or load twice.
 - **Crayon grain vs. paint bucket** (crayon removed 2026-11-21, kept here in case it

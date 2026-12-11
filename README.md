@@ -27,8 +27,9 @@ first load.
 - Nothing is ever lost by accident: every page saves itself automatically and shows
   up under **Pictures**. Tap a picture to keep drawing on it.
 - Pinch-zoom, text selection, long-press menus and pull-to-refresh are disabled.
-- When installed, the Android back gesture closes the Pictures screen instead of
-  leaving the app.
+- When installed, Android back swipes stay in the app (they only close the Pictures
+  screen), even several in a row, and the buttons sit 40px in from the left and
+  right edges, out of the back-swipe zone.
 - Wide touches (a resting palm) are ignored.
 
 ## Saving a drawing to the tablet's photos
