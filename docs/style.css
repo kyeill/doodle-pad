@@ -6,9 +6,13 @@
   /* left/right margin. Installed apps get a wider one (below) to stay out of Android's
      back-swipe zone at the screen edges. */
   --edge: var(--gap);
-  /* sized so both rails fit a tablet in either orientation */
-  --tb: clamp(50px, calc((100dvh - 90px) / 6.3), 86px);
-  --sw: clamp(36px, calc((100dvh - 160px) / 8), 60px);
+  /* sized so both rails fit in either orientation, tablet or phone.
+     Landscape right rail = 6 colour rows + sizes + 2 action rows ≈ 8.7 × --sw + 104px, so
+     --sw = (height − 104) / 8.7 fills it exactly. The old (height − 160) / 8 with a 36px
+     floor ran 13px off the bottom of a phone held sideways once the status bar
+     reappeared (Pixel 10 Pro, 2026-12-12). Tablets still hit the 60px / 86px caps. */
+  --tb: clamp(40px, calc((var(--app-h, 100dvh) - 90px) / 6.3), 86px);
+  --sw: clamp(26px, calc((var(--app-h, 100dvh) - 104px) / 8.7), 60px);
 }
 @media (orientation: portrait) {
   :root {
@@ -51,7 +55,7 @@ svg { display: block; overflow: visible; }
 
 /* ---------- layout ---------- */
 #app {
-  height: 100dvh; display: grid; gap: var(--gap);
+  height: var(--app-h, 100dvh); display: grid; gap: var(--gap);
   padding: max(var(--gap), env(safe-area-inset-top)) max(var(--edge), env(safe-area-inset-right))
            max(var(--gap), env(safe-area-inset-bottom)) max(var(--edge), env(safe-area-inset-left));
   grid-template-columns: auto minmax(0, 1fr) auto;

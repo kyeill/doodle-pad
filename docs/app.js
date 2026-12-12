@@ -19,6 +19,33 @@ function dlog(msg) {
 }
 const lived = () => ((Date.now() - bornAt) / 1000).toFixed(1) + 's';
 dlog('— opened, run by offline helper: ' + !!(navigator.serviceWorker && navigator.serviceWorker.controller));
+
+// ---------- fit the real visible area ----------
+// On his Pixel 10 Pro (installed, full screen) an edge swipe brings the status bar back,
+// the phone shrinks the app's window, but CSS 100dvh kept the old full-screen height:
+// the app slid down and its bottom (canvas edge, broom button) went off screen
+// (2026-12-12). So measure the space the page really has and re-measure on every change.
+// style.css uses var(--app-h, 100dvh) everywhere it needs the height.
+let lastViewport = '', lastH = 0;
+function fitViewport() {
+  const vv = window.visualViewport;
+  const h = Math.round(vv ? vv.height : window.innerHeight);
+  if (h !== lastH) { lastH = h; document.documentElement.style.setProperty('--app-h', h + 'px'); }
+  const now = innerWidth + '×' + innerHeight + (vv ? ', visible ' + Math.round(vv.width) + '×' + h : '') +
+              ', screen ' + screen.width + '×' + screen.height;
+  if (now !== lastViewport) { lastViewport = now; dlog('viewport ' + now); }
+}
+fitViewport();
+window.addEventListener('resize', fitViewport);
+if (window.visualViewport) visualViewport.addEventListener('resize', fitViewport);
+window.addEventListener('orientationchange', () => { fitViewport(); setTimeout(fitViewport, 300); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) fitViewport(); });
+// belt and braces: a resize event can be missed, so also watch the page's own box and
+// re-check once a second (cheap: it only writes when the size actually changed)
+new ResizeObserver(fitViewport).observe(document.documentElement);
+setInterval(() => { if (!document.hidden) fitViewport(); }, 1000);
+// a page that slid inside the window snaps back
+window.addEventListener('scroll', () => { if (scrollX || scrollY) scrollTo(0, 0); });
 [1, 3, 6, 10].forEach(s => setTimeout(() => dlog('still showing after ' + s + 's'), s * 1000));
 window.addEventListener('pagehide', () => dlog('page closing (pagehide) after ' + lived()));
 window.addEventListener('beforeunload', () => dlog('page unloading (beforeunload) after ' + lived()));

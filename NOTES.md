@@ -66,6 +66,16 @@
   also gets `--edge: 40px` left/right margins, out of Android's back-swipe zone. Can't be
   tested in the browser pane, which isn't an installed app. Recommend he also uses App
   pinning and 3-button navigation, which no web code can replace.
+- **App slid down and its bottom went off screen on his phone (fixed v17, 2026-12-12).**
+  On the Pixel 10 Pro (installed, landscape), an edge swipe brought the status bar back
+  and shrank the window, but `100dvh` kept the full-screen height. His screenshot showed a
+  grey strip at the top and the canvas edge and broom cut off at the bottom. Now app.js measures
+  `visualViewport.height` into `--app-h` (on resize, visualViewport resize, orientation,
+  visibility, a ResizeObserver on <html>, and a 1s check, because the browser pane's
+  emulated resizes fired no events). style.css uses `var(--app-h, 100dvh)`. Second
+  cause: the landscape right rail's 36px swatch floor was 13px too tall at 388px, so
+  `--sw` is now `(h − 104) / 8.7`, floor 26px, and `--tb` floor 40px. Checked at 412 / 388 /
+  350 / 800 tall. Viewport changes are logged to the diag log.
 - **Local preview shows the old version** until the service worker updates. Unregister
   it and clear caches, or load twice.
 - **Crayon grain vs. paint bucket** (crayon removed 2026-11-21, kept here in case it
