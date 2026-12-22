@@ -11,6 +11,23 @@
 - The canvas only grows and never shrinks, so rotating the tablet doesn't crop a drawing.
   When installed, the app is locked to landscape anyway.
 
+## Moved to Cloudflare (2026-12-22)
+
+- His call: host it like multi-dynasty, on plain Cloudflare Pages, uploaded from this PC
+  with wrangler (command in the README).
+- **Drawings don't follow the address.** Browser storage belongs to one address, so the
+  pictures on the tablet and phone stay in the copy installed from kyeill.github.io, and
+  the new app starts empty. The old site was left on for that reason. Don't switch it off,
+  redirect it or make the repo private (which ends GitHub Pages on a free account) until
+  he says the old drawings are saved or not wanted.
+- Cloudflare redirects `/index.html` to `/`, and `/diag.html` and `/get.html` to `/diag`
+  and `/get`. Browsers refuse a saved redirect when opening a page, so `sw.js` lists `./`
+  and not `index.html` (v18).
+- **The desktop app's browser pane can't install any site's offline helper** ("An unknown
+  error occurred when fetching the script", also on multi-dynasty and the old address).
+  That isn't a bug in the app. v18 was checked in headless Chrome: helper installed, and
+  the app opened with the network off.
+
 ## Traps already paid for
 
 - **Updates didn't reach the tablet (fixed in v4, 2026-11-20).** The stickers shipped in v3,

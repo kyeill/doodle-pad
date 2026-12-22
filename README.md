@@ -5,6 +5,10 @@ original app, installed from the browser to the home screen. It works offline, a
 drawing stays on the tablet itself. No account, no ads, no internet needed after the
 first load.
 
+- Live app: https://doodle-pad.pages.dev (Cloudflare Pages, since 2026-12-22)
+- Old address: https://kyeill.github.io/doodle-pad/ (GitHub Pages, still on; see
+  "Moved to Cloudflare" in NOTES.md before switching it off)
+
 ## What's on screen
 
 - **Left: tools.** Paint bucket (fills an enclosed shape), marker (solid line;
@@ -38,7 +42,7 @@ Pictures → the share button (arrow) on a picture → pick Gallery, Google Phot
 
 ## Files
 
-Everything the site serves is in `docs/` (GitHub Pages serves it as-is; there's no build step).
+Everything the site serves is in `docs/` (served as-is; there's no build step).
 
 | File | What it is |
 | --- | --- |
@@ -49,5 +53,18 @@ Everything the site serves is in `docs/` (GitHub Pages serves it as-is; there's 
 | `sw.js` | Offline support. **Bump `VERSION` on every change** or tablets keep the old copy |
 | `manifest.webmanifest` | Home-screen install settings (full screen, landscape) |
 | `icon-*.png` | Home-screen icon |
+
+## Publishing
+
+```bash
+export PATH="/c/Program Files/nodejs:/c/Users/kyleh/AppData/Roaming/npm:$PATH"
+cd "/c/Users/kyleh/My Drive/Documents/Claude/doodle-pad"
+wrangler pages deploy docs --project-name doodle-pad --branch main
+```
+
+Bump `VERSION` in `docs/sw.js` first. **Pushing to GitHub does not update the Cloudflare
+site**; it only updates the old address. Do both, so the two stay the same. If wrangler
+has signed out, Kyle has to approve `wrangler login` in his browser. If it ever writes a
+`wrangler.jsonc`, delete it.
 
 Local preview: the `doodle-pad` entry in the root `.claude/launch.json` (port 8779).

@@ -3,3 +3,4 @@ __pycache__/
 signing/
 node_modules/
 android/
+.wrangler/

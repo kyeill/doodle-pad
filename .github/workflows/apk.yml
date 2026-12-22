@@ -75,5 +75,5 @@ jobs:
         run: |
           gh release create "apk-${{ github.run_number }}" doodle-pad.apk \
             --title "Doodle Pad 1.${{ github.run_number }}" \
-            --notes "Built from ${GITHUB_SHA::7}. Install on the tablet from https://kyeill.github.io/doodle-pad/get.html" \
+            --notes "Built from ${GITHUB_SHA::7}. Install on the tablet from https://doodle-pad.pages.dev/get" \
             --latest
