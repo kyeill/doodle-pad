@@ -560,6 +560,14 @@ $('#close-gallery').addEventListener('click', closeGallery);
 async function share(rec) {
   const stamp = new Date(rec.updated).toISOString().slice(0, 16).replace(/[:T]/g, '-');
   const file = new File([rec.image], `drawing-${stamp}.png`, { type: 'image/png' });
+  if (isApk) {   // Android's WebView has no share sheet, so the app opens it (DoodlePlugin.java)
+    const r = new FileReader();
+    r.onload = () => window.Capacitor.Plugins.Doodle
+      .share({ name: file.name, data: r.result.split(',')[1] })
+      .catch(e => dlog('share failed: ' + ((e && e.message) || e)));
+    r.readAsDataURL(file);
+    return;
+  }
   if (navigator.canShare && navigator.canShare({ files: [file] })) {
     try { await navigator.share({ files: [file] }); } catch {}
     return;
@@ -585,11 +593,12 @@ const installed = isApk || matchMedia('(display-mode: fullscreen), (display-mode
 const TRAP_DEPTH = 4;
 let trapDepth = 0;
 function armBackTrap() {
-  if (!installed) return;
+  if (!installed || isApk) return;   // the Android app handles Back itself
   while (trapDepth < TRAP_DEPTH) history.pushState({ doodle: ++trapDepth }, '');
 }
 document.addEventListener('pointerup', armBackTrap, true);
 document.addEventListener('touchend', armBackTrap, true);
+window.doodleBack = () => { if (!gallery.hidden) closeGallery(); };   // called by MainActivity.java
 window.addEventListener('popstate', () => {
   trapDepth = Math.max(0, trapDepth - 1);
   if (!gallery.hidden) closeGallery();
@@ -617,7 +626,11 @@ window.addEventListener('popstate', () => {
 // version every time the app comes back on screen. When one takes over, save the
 // drawing and reload (never mid-stroke). The drawing comes straight back.
 function setupUpdates() {
-  if (isApk) { $('#version').textContent = 'app'; return; }  // the APK carries its own files
+  if (isApk) {   // the APK carries its own files
+    $('#version').textContent = 'app';
+    window.Capacitor.Plugins.Doodle.version().then(r => { $('#version').textContent = 'app ' + r.version; }).catch(() => {});
+    return;
+  }
   if (!('serviceWorker' in navigator)) return;
   const hadController = !!navigator.serviceWorker.controller;
   let reloading = false;
