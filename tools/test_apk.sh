@@ -25,7 +25,9 @@ adb shell settings put secure immersive_mode_confirmations confirmed
 adb logcat -c
 adb shell am start -W -n $APP/.MainActivity; sleep 12
 shot 1-first-open
-tap_text "Got it|OK|Start|Pin" pin; sleep 3
+# The "App is pinned" prompt is a system window uiautomator can't see, so its buttons are
+# tapped by position (pixel_tablet, 2560x1600)
+adb shell input tap 1512 1530; sleep 3   # Got it
 check "pinned" 'adb shell dumpsys activity activities | grep -q "mLockTaskModeState=PINNED"'
 read W H < <(adb shell wm size | tail -1 | grep -oE '[0-9]+x[0-9]+' | tr x ' ')
 [ "$W" -lt "$H" ] && { T=$W; W=$H; H=$T; }
@@ -38,7 +40,8 @@ check "Home stays in the app while pinned" 'front | grep -q $APP'
 adb shell am task lock stop; sleep 1
 adb shell am force-stop $APP; sleep 1
 adb shell am start -W -n $APP/.MainActivity; sleep 8
-tap_text "No,? thanks|No thanks|Cancel" nopin; sleep 2
+adb shell input tap 1328 1530; sleep 3   # No thanks
+check "No thanks leaves it unpinned" '! adb shell dumpsys activity activities | grep -q "mLockTaskModeState=PINNED"'
 shot 3-reopened-drawing-kept
 check "Pictures opens" 'tap_text "Pictures" gallery'; sleep 3
 shot 4-pictures
