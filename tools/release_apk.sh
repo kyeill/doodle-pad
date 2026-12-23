@@ -24,4 +24,5 @@ gh release create "apk-$N" "$W/doodle-pad.apk" --prerelease --title "Doodle Pad 
 echo "published apk-$N as a pre-release; testing it"
 run apk-test.yml -f tag="apk-$N"
 gh release edit "apk-$N" --prerelease=false --latest
+bash tools/publish_site.sh
 echo "apk-$N is now the download"

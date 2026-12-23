@@ -17,8 +17,11 @@
   with wrangler (command in the README).
 - **The old address, kyeill.github.io/doodle-pad, was switched off 2026-12-23** (his call;
   he didn't need the drawings stored under it). Icons installed from it stop working.
-- **Keep the repo public.** The Android download is a GitHub Release, and a private repo
-  would break it.
+- **Nothing on the site may lead to his GitHub** (his call, 2026-12-23: he shares this
+  app widely). So the download is served from the site itself, not from the GitHub Release
+  it is copied from. The app's internal id, `com.kyeill.doodlepad`, still has his GitHub
+  name in it; changing it would make a new app and leave the installed one's drawings behind.
+  The repo is still public, but no longer has to be for the download to work.
 - Drawings belong to one address, so changing the address again would leave them behind.
 - Cloudflare redirects `/index.html` to `/`, and `/diag.html` and `/get.html` to `/diag`
   and `/get`. Browsers refuse a saved redirect when opening a page, so `sw.js` lists `./`

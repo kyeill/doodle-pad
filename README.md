@@ -56,10 +56,12 @@ Everything the site serves is in `docs/` (served as-is; there's no build step).
 ## Publishing
 
 ```bash
-export PATH="/c/Program Files/nodejs:/c/Users/kyleh/AppData/Roaming/npm:$PATH"
 cd "/c/Users/kyleh/My Drive/Documents/Claude/doodle-pad"
-wrangler pages deploy docs --project-name doodle-pad --branch main
+bash tools/publish_site.sh
 ```
+
+Always use the script: it adds the Android app at `/doodle-pad.apk`. Uploading `docs`
+alone with `wrangler pages deploy docs` would remove the download.
 
 Bump `VERSION` in `docs/sw.js` first. **Pushing to GitHub does not update the
 site.** If wrangler
@@ -81,12 +83,13 @@ bash tools/release_apk.sh
 
 GitHub builds it unsigned (`apk.yml`), this PC signs it, and it goes up as a pre-release.
 `apk-test.yml` then opens it on an emulated tablet with the internet off, and only a pass
-makes it the download. Tablets don't update by themselves: download and install again.
+makes it the download: `publish_site.sh` then copies it to the site. Tablets don't update by themselves: download and install again.
 
 | File | What it is |
 | --- | --- |
 | `android-overrides/` | Our Android code: `MainActivity.java` (kid-proofing), `DoodlePlugin.java` (share sheet, version) |
 | `tools/release_apk.sh` | Build, sign, publish, test |
+| `tools/publish_site.sh` | Upload the site with the newest tested app beside it |
 | `tools/sign_apk.py` | Signs with the key in `signing/` (no Java needed) |
 | `tools/test_apk.sh` | What the emulator test checks |
 | `signing/` | The key and its password. Not in git; backed up by Google Drive. **If lost, installed apps can't be updated** |
