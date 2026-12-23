@@ -5,7 +5,10 @@ APP=com.kyeill.doodlepad; OUT=test-output; mkdir -p $OUT; FAIL=0
 shot() { adb exec-out screencap -p > "$OUT/$1.png"; }
 front() { adb shell dumpsys activity activities | grep -m1 -E 'topResumedActivity|mResumedActivity'; }
 check() { if eval "$2"; then echo "PASS $1"; else echo "FAIL $1"; FAIL=1; fi | tee -a $OUT/results.txt; }
-tap_text() { # tap the first thing on screen whose text matches
+tap_text() { # a WebView only lists its buttons from the second look on, so retry
+  local i; for i in 1 2 3 4; do tap_once "$@" && return 0; sleep 2; done; return 1
+}
+tap_once() { # tap the first thing on screen whose text matches
   adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdcard/ui.xml $OUT/ui-$2.xml >/dev/null 2>&1
   python3 - "$OUT/ui-$2.xml" "$1" <<'P'
 import re,subprocess,sys
