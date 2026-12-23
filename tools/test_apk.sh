@@ -20,6 +20,8 @@ P
 adb install "$1"
 adb shell cmd connectivity airplane-mode enable; sleep 3
 check "no internet" '! adb shell ping -c1 -W2 8.8.8.8 >/dev/null 2>&1'
+# Android's one-time "Viewing full screen" hint would cover the buttons this test taps
+adb shell settings put secure immersive_mode_confirmations confirmed
 adb logcat -c
 adb shell am start -W -n $APP/.MainActivity; sleep 12
 shot 1-first-open

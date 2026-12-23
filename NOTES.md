@@ -17,9 +17,9 @@
   with wrangler (command in the README).
 - **Drawings don't follow the address.** Browser storage belongs to one address, so the
   pictures on the tablet and phone stay in the copy installed from kyeill.github.io, and
-  the new app starts empty. The old site was left on for that reason. Don't switch it off,
-  redirect it or make the repo private (which ends GitHub Pages on a free account) until
-  he says the old drawings are saved or not wanted.
+  the new app starts empty. He doesn't need the old drawings (2026-12-23). The old site is
+  still on; switching it off needs his OK. Making the repo private would end it, and would
+  also break the Android download, which is a GitHub Release.
 - Cloudflare redirects `/index.html` to `/`, and `/diag.html` and `/get.html` to `/diag`
   and `/get`. Browsers refuse a saved redirect when opening a page, so `sw.js` lists `./`
   and not `index.html` (v18).
@@ -27,6 +27,15 @@
   error occurred when fetching the script", also on multi-dynasty and the old address).
   That isn't a bug in the app. v18 was checked in headless Chrome: helper installed, and
   the app opened with the network off.
+
+## Standalone Android app (2026-12-23)
+
+- His call: a standalone app, because Samsung Kids' browser fails without a connection.
+  Packaged with Capacitor rather than rewritten in Kotlin: same offline result, one codebase.
+- **The signing key stays on this PC** (and in Drive). Don't put it in GitHub secrets;
+  `tools/sign_apk.py` does the signing here.
+- Android's WebView has no `navigator.share`, so sharing goes through `DoodlePlugin.java`.
+- No app can block the Home swipe itself. Only pinning does, and Android always asks first.
 
 ## Traps already paid for
 

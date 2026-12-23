@@ -6,6 +6,7 @@ drawing stays on the tablet itself. No account, no ads, no internet needed after
 first load.
 
 - Live app: https://doodle-pad.pages.dev (Cloudflare Pages, since 2026-12-22)
+- Android app: https://doodle-pad.pages.dev/get (download and install steps)
 - Old address: https://kyeill.github.io/doodle-pad/ (GitHub Pages, still on; see
   "Moved to Cloudflare" in NOTES.md before switching it off)
 
@@ -66,5 +67,30 @@ Bump `VERSION` in `docs/sw.js` first. **Pushing to GitHub does not update the Cl
 site**; it only updates the old address. Do both, so the two stay the same. If wrangler
 has signed out, Kyle has to approve `wrangler login` in his browser. If it ever writes a
 `wrangler.jsonc`, delete it.
+
+## The Android app
+
+A standalone app with all of `docs/` packed inside, so it never needs the internet or a
+browser. It adds what a web page can't do: it offers to pin itself when opened (not on
+Samsung, where Samsung Kids does the locking), claims side-edge swipes, and never leaves
+on Back. Its drawings are separate from the web version's.
+
+To release a new version, commit and push, then run this in Git Bash:
+
+```bash
+bash tools/release_apk.sh
+```
+
+GitHub builds it unsigned (`apk.yml`), this PC signs it, and it goes up as a pre-release.
+`apk-test.yml` then opens it on an emulated tablet with the internet off, and only a pass
+makes it the download. Tablets don't update by themselves: download and install again.
+
+| File | What it is |
+| --- | --- |
+| `android-overrides/` | Our Android code: `MainActivity.java` (kid-proofing), `DoodlePlugin.java` (share sheet, version) |
+| `tools/release_apk.sh` | Build, sign, publish, test |
+| `tools/sign_apk.py` | Signs with the key in `signing/` (no Java needed) |
+| `tools/test_apk.sh` | What the emulator test checks |
+| `signing/` | The key and its password. Not in git; backed up by Google Drive. **If lost, installed apps can't be updated** |
 
 Local preview: the `doodle-pad` entry in the root `.claude/launch.json` (port 8779).
