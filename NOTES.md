@@ -15,11 +15,11 @@
 
 - His call: host it like multi-dynasty, on plain Cloudflare Pages, uploaded from this PC
   with wrangler (command in the README).
-- **Drawings don't follow the address.** Browser storage belongs to one address, so the
-  pictures on the tablet and phone stay in the copy installed from kyeill.github.io, and
-  the new app starts empty. He doesn't need the old drawings (2026-12-23). The old site is
-  still on; switching it off needs his OK. Making the repo private would end it, and would
-  also break the Android download, which is a GitHub Release.
+- **The old address, kyeill.github.io/doodle-pad, was switched off 2026-12-23** (his call;
+  he didn't need the drawings stored under it). Icons installed from it stop working.
+- **Keep the repo public.** The Android download is a GitHub Release, and a private repo
+  would break it.
+- Drawings belong to one address, so changing the address again would leave them behind.
 - Cloudflare redirects `/index.html` to `/`, and `/diag.html` and `/get.html` to `/diag`
   and `/get`. Browsers refuse a saved redirect when opening a page, so `sw.js` lists `./`
   and not `index.html` (v18).

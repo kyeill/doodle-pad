@@ -7,8 +7,6 @@ first load.
 
 - Live app: https://doodle-pad.pages.dev (Cloudflare Pages, since 2026-12-22)
 - Android app: https://doodle-pad.pages.dev/get (download and install steps)
-- Old address: https://kyeill.github.io/doodle-pad/ (GitHub Pages, still on; see
-  "Moved to Cloudflare" in NOTES.md before switching it off)
 
 ## What's on screen
 
@@ -63,8 +61,8 @@ cd "/c/Users/kyleh/My Drive/Documents/Claude/doodle-pad"
 wrangler pages deploy docs --project-name doodle-pad --branch main
 ```
 
-Bump `VERSION` in `docs/sw.js` first. **Pushing to GitHub does not update the Cloudflare
-site**; it only updates the old address. Do both, so the two stay the same. If wrangler
+Bump `VERSION` in `docs/sw.js` first. **Pushing to GitHub does not update the
+site.** If wrangler
 has signed out, Kyle has to approve `wrangler login` in his browser. If it ever writes a
 `wrangler.jsonc`, delete it.
 
