@@ -51,7 +51,7 @@ Everything the site serves is in `docs/` (served as-is; there's no build step).
 | `stickers.js` | The animal sticker drawings (original SVG faces). Add an animal by adding an entry |
 | `sw.js` | Offline support. **Bump `VERSION` on every change** or tablets keep the old copy |
 | `manifest.webmanifest` | Home-screen install settings (full screen, landscape) |
-| `icon-*.png` | Home-screen icon |
+| `icon-*.png`, `maskable-*.png`, `favicon-32.png` | Home-screen icon (rounded, and one Android cuts to shape) and the browser tab one, made by `tools/icons.py` from `assets/logo.png` |
 
 ## Publishing
 

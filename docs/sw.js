@@ -13,10 +13,10 @@
 // - New versions still arrive by changing this file (the browser checks it directly),
 //   and app.js reloads into them. Bump VERSION on every change.
 // VERSION also shows in the Pictures screen.
-const VERSION = 'doodle-v19';
+const VERSION = 'doodle-v20';
 // './' is the page itself. Don't list 'index.html': Cloudflare redirects it to './', and a
 // browser refuses a saved redirect when it opens a page.
-const FILES = ['./', 'style.css', 'stickers.js', 'app.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
+const FILES = ['./', 'style.css', 'stickers.js', 'app.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'favicon-32.png'];
 
 self.addEventListener('install', e => {
   // cache: 'reload' skips the browser's HTTP cache (a host can let it keep files
