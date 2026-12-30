@@ -129,6 +129,7 @@
   `stickers.js` (100×100 SVG each). `buildSticker` in `app.js` turns each one into a
   die-cut sticker at load time: the art, a white border made by stamping the
   silhouette in a ring of 24 offsets, and a soft shadow.
+- The seal was swapped for a frog 2026-12-30 (v21), in the same spot.
 - The tray takes over the colour palette's spot while the tool is on, since
   colours don't apply to stickers.
 

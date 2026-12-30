@@ -70,14 +70,16 @@ window.STICKERS = (() => {
       <path d="M45.5 60 h9 l-4.5 5 Z" fill="#8b5a2b" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>
       ${catMouth(65)}${blush(35, 65, 62)}`) },
 
-    { name: 'Seal', svg: svg(`
-      <ellipse cx="50" cy="54" rx="38" ry="34" fill="#a8c0d6" ${L}/>
-      <circle cx="43" cy="66" r="9" fill="#e6eff7"/><circle cx="57" cy="66" r="9" fill="#e6eff7"/>
-      <g fill="${INK}" opacity=".55"><circle cx="40" cy="65" r="1.2"/><circle cx="44" cy="69" r="1.2"/><circle cx="39" cy="70" r="1.2"/>
-      <circle cx="60" cy="65" r="1.2"/><circle cx="56" cy="69" r="1.2"/><circle cx="61" cy="70" r="1.2"/></g>
-      <ellipse cx="50" cy="59" rx="6" ry="4.5" fill="#2b2b2b"/>
-      ${eyes(35, 65, 46, 6)}${whiskers(63)}${blush(23, 77, 57)}
-      <path d="M47 77 q3 3 6 0" fill="none" stroke="${INK}" stroke-width="2.5" stroke-linecap="round"/>`) },
+    { name: 'Frog', svg: svg(`
+      <circle cx="28" cy="29" r="15" fill="#7cc65b" ${L}/><circle cx="72" cy="29" r="15" fill="#7cc65b" ${L}/>
+      <ellipse cx="50" cy="59" rx="39" ry="31" fill="#7cc65b" ${L}/>
+      <circle cx="28" cy="29" r="13.6" fill="#7cc65b"/><circle cx="72" cy="29" r="13.6" fill="#7cc65b"/>
+      <path d="M17 68 Q50 88 83 68 Q72 88.5 50 88.5 Q28 88.5 17 68 Z" fill="#dff2c4"/>
+      <circle cx="28" cy="29" r="9.5" fill="#fff"/><circle cx="72" cy="29" r="9.5" fill="#fff"/>
+      ${eyes(29, 71, 30, 6)}
+      <circle cx="46" cy="53" r="1.6" fill="${INK}"/><circle cx="54" cy="53" r="1.6" fill="${INK}"/>
+      <path d="M27 62 Q50 80 73 62" fill="none" stroke="${INK}" stroke-width="3" stroke-linecap="round"/>
+      <ellipse cx="21" cy="58" rx="6" ry="3.5" fill="#ffa3b5"/><ellipse cx="79" cy="58" rx="6" ry="3.5" fill="#ffa3b5"/>`) },
 
     // ---- bottom row / right column ----
     { name: 'Koala', svg: svg(`
